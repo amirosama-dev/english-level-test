@@ -4,7 +4,7 @@
    ========================================================================= */
 
 // Paste your deployed Google Apps Script Web App URL here to activate automatic emails + Google Sheet logging:
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh_DKtkw5Hi8ngRBL4ZDx6wEkUO3nrKK9sMpAIUKxkxN7LTkRNq1SdMV6PVfnJyvZ2/exec";
 
 const EXAM_DURATION_SECONDS = 18 * 60; // 18 minutes
 const MAX_AUDIO_PLAYS = 2;
