@@ -6,7 +6,7 @@
 // Paste your deployed Google Apps Script Web App URL here to activate automatic emails + Google Sheet logging:
 const APPS_SCRIPT_URL = "";
 
-const EXAM_DURATION_SECONDS = 12 * 60; // 12 minutes
+const EXAM_DURATION_SECONDS = 18 * 60; // 18 minutes
 const MAX_AUDIO_PLAYS = 2;
 
 const QUESTIONS = [
@@ -963,7 +963,7 @@ function finishExam() {
 async function dispatchEmailReport(report, student) {
   const statusEl = document.getElementById("res-email-status");
   if (!APPS_SCRIPT_URL) {
-    statusEl.innerHTML = `📋 Your instant CEFR report is unlocked below! <i>(Admin note: connect Apps Script URL to activate automatic Gmail delivery.)</i>`;
+    statusEl.innerHTML = `📋 Your instant CEFR Diagnostic Report is unlocked below! Tap <b>Save / Print PDF Report</b> to keep a copy.`;
     return;
   }
 
