@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amir Interview Podcast — Official Online English Level Test (CEFR A1–C1)</title>
+  <meta name="description" content="Take the free proctored 4-skill English diagnostic test (Grammar, Native Listening, Situations & Live Writing) by Amir Interview Podcast and receive your CEFR level & email report." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="app-shell">
+    <!-- ==================== SCREEN 1: WELCOME ==================== -->
+    <section id="screen-welcome" class="screen active">
+      <div class="brand-hero">
+        <img src="logo.jpg" alt="Amir Interview Podcast" class="logo-ring" />
+        <div>
+          <span class="kicker-pill">🎯 Free Official CEFR Diagnostic • A1 → C1</span>
+        </div>
+        <h1 class="hero-title">
+          Discover Your <span class="gold">Real English</span><br />
+          <span class="teal">Level</span> in 8 Minutes
+        </h1>
+        <p class="hero-sub">
+          No guesswork, no fake inflation. Test your real Grammar, Native Listening, Everyday Judgment, and Live Writing — and get your full diagnostic report sent straight to your email!
+        </p>
+      </div>
+
+      <div class="section-grid">
+        <div class="mini-stat">
+          <div class="mini-stat-tag">Part 01 • 24 pts</div>
+          <div class="mini-stat-title">⚡ Grammar &amp; Precision</div>
+          <div class="mini-stat-desc">8 progressive questions catching real B1 → B2 traps.</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-tag">Part 02 • 24 pts</div>
+          <div class="mini-stat-title">🎧 Native Listening</div>
+          <div class="mini-stat-desc">6 real US &amp; UK audio clips (max 2 replays each).</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-tag">Part 03 • 24 pts</div>
+          <div class="mini-stat-title">💬 Real-Life Situations</div>
+          <div class="mini-stat-desc">6 vocabulary &amp; polite communication decisions.</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-tag">Part 04 • 28 pts</div>
+          <div class="mini-stat-title">✍️ Live Writing Engine</div>
+          <div class="mini-stat-desc">2 short responses graded automatically for structure &amp; errors.</div>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <div style="font-size: 13px; font-weight: 900; color: var(--teal); letter-spacing: 1px; margin-bottom: 10px;">
+          🛡️ ANTI-CHEAT PROCTORING RULES (FOR AN HONEST DIAGNOSIS)
+        </div>
+        <ul class="rules-list">
+          <li><span>🔒</span><span><b>Copy, Paste, Cut &amp; Right-Click are locked</b> once the test starts — type everything naturally from your own brain.</span></li>
+          <li><span>👁️</span><span><b>Leaving this tab/app is tracked</b> and displayed on your score report &amp; emailed results.</span></li>
+          <li><span>⏱️</span><span><b>12-Minute Timer</b> across all 22 items so your score reflects real-time English fluency.</span></li>
+          <li><span>📧</span><span><b>Automatic Email Report:</b> Enter your email at the end to receive your full CEFR breakdown &amp; personal study roadmap.</span></li>
+        </ul>
+      </div>
+
+      <button id="btn-start-exam" class="btn btn-gold btn-full">
+        Start Official English Level Test →
+      </button>
+
+      <footer class="site-footer">
+        Built by <b>Amir Osama</b> • <a href="https://www.youtube.com/@AmirInterviewPodcast" target="_blank" rel="noopener">youtube.com/@AmirInterviewPodcast</a>
+      </footer>
+    </section>
+
+    <!-- ==================== SCREEN 2: EXAM ARENA ==================== -->
+    <section id="screen-exam" class="screen">
+      <div class="exam-topbar">
+        <div class="topbar-row">
+          <div class="topbar-brand">
+            <img src="logo.jpg" alt="Logo" />
+            <div>
+              <div id="exam-section-label" class="topbar-section">Part 01 • Grammar</div>
+              <div id="exam-step-sub" style="font-size: 11.5px; color: var(--text-muted);">Question 1 of 22</div>
+            </div>
+          </div>
+          <div class="topbar-badges">
+            <span id="badge-timer" class="badge-pill badge-timer">⏱️ 12:00</span>
+            <span id="badge-shield" class="badge-pill badge-shield">🛡️ Clean (0)</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="exam-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-container" class="card">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: EMAIL UNLOCK GATE ==================== -->
+    <section id="screen-email-gate" class="screen">
+      <div class="brand-hero" style="padding-bottom: 10px;">
+        <img src="logo.jpg" alt="Amir Interview Podcast" class="logo-ring" style="width: 78px; height: 78px;" />
+        <div>
+          <span class="kicker-pill">✅ Exam Graded Automatically!</span>
+        </div>
+        <h2 class="hero-title" style="font-size: 30px;">
+          Unlock Your <span class="gold">CEFR Score</span><br />&amp; <span class="teal">Email Report</span>
+        </h2>
+        <p class="hero-sub" style="margin-bottom: 14px;">
+          Enter your name and email below to immediately view your official CEFR Level Card and receive your full mistake analysis by email.
+        </p>
+      </div>
+
+      <form id="email-gate-form" class="card">
+        <div class="form-group">
+          <label class="form-label" for="input-name">Your Full Name (appears on your Score Card)</label>
+          <input id="input-name" class="form-input" type="text" placeholder="e.g., Karim Ahmed" required minlength="2" maxlength="60" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-email">Your Email Address (for your automatic score report)</label>
+          <input id="input-email" class="form-input" type="email" placeholder="e.g., karim@gmail.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-goal">Your #1 English Goal Right Now</label>
+          <select id="input-goal" class="form-input">
+            <option value="English Call Center / Customer Service Job">English Call Center / Customer Service Job</option>
+            <option value="General Speaking Fluency (B1 → B2+)">General Speaking Fluency (B1 → B2+)</option>
+            <option value="Job Interviews & Career Upgrade">Job Interviews &amp; Career Upgrade</option>
+            <option value="University / Study Abroad">University / Study Abroad</option>
+          </select>
+        </div>
+
+        <button id="btn-unlock-result" type="submit" class="btn btn-gold btn-full" style="margin-top: 6px;">
+          📧 Unlock My Level &amp; Send Email Report →
+        </button>
+        <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px;">
+          🔒 100% private. Zero spam — used only to send your diagnostic report.
+        </p>
+      </form>
+    </section>
+
+    <!-- ==================== SCREEN 4: OFFICIAL RESULT CARD ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="card result-trophy">
+        <img src="logo.jpg" alt="Logo" class="logo-ring" style="width: 72px; height: 72px; margin-bottom: 8px;" />
+        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: var(--teal); text-transform: uppercase;">
+          AMIR INTERVIEW PODCAST • CEFR DIAGNOSTIC REPORT
+        </div>
+        <div id="res-student-name" style="font-size: 20px; font-weight: 800; margin-top: 6px;"></div>
+        <div id="res-cefr-badge" class="cefr-badge">B1+</div>
+        <div id="res-cefr-title" style="font-size: 16px; font-weight: 800; color: var(--gold-light); margin-bottom: 4px;"></div>
+        <div id="res-total-score" class="score-big">74 / 100</div>
+        <div id="res-integrity-pill" class="badge-pill badge-shield" style="display: inline-block; margin-top: 4px;"></div>
+        <div id="res-email-status" style="font-size: 13px; color: var(--text-soft); margin-top: 12px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 13px; font-weight: 900; color: var(--gold-light); letter-spacing: 1px; text-transform: uppercase;">
+          📊 4-SKILL PERFORMANCE BREAKDOWN
+        </div>
+        <div id="res-skill-bars" class="skill-bars"></div>
+      </div>
+
+      <div class="card card-teal">
+        <div style="font-size: 13px; font-weight: 900; color: var(--teal); letter-spacing: 1px; text-transform: uppercase;">
+          ✍️ LIVE WRITING DIAGNOSTIC &amp; GRAMMAR X-RAY
+        </div>
+        <ul id="res-writing-feedback" class="feedback-list"></ul>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 13px; font-weight: 900; color: var(--gold-light); letter-spacing: 1px; text-transform: uppercase;">
+          🧭 YOUR PERSONALIZED NEXT-STEP ROADMAP
+        </div>
+        <p id="res-roadmap-text" style="font-size: 14.5px; color: var(--text-soft); margin-top: 10px;"></p>
+
+        <div class="cta-grid no-print">
+          <button id="btn-copy-wa" class="btn btn-gold">📲 Copy Result for WhatsApp</button>
+          <button id="btn-print-pdf" class="btn btn-ghost">🖨️ Save / Print PDF Report</button>
+          <a class="btn btn-teal" href="https://www.youtube.com/@AmirInterviewPodcast" target="_blank" rel="noopener">▶ Practice Free on YouTube</a>
+          <a class="btn btn-teal" href="https://forms.gle/kWKsqzeUoP4i61tQ8" target="_blank" rel="noopener">💬 Join Free WhatsApp Club</a>
+        </div>
+      </div>
+
+      <div class="no-print" style="text-align: center; margin-top: 10px;">
+        <button id="btn-retake" class="btn btn-ghost" style="font-size: 13px; padding: 10px 18px;">↻ Take Diagnostic Again</button>
+      </div>
+
+      <footer class="site-footer">
+        <b>Amir Interview Podcast</b> • <a href="https://www.youtube.com/@AmirInterviewPodcast" target="_blank" rel="noopener">youtube.com/@AmirInterviewPodcast</a>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
