@@ -6,17 +6,39 @@
 // Paste your deployed Google Apps Script Web App URL here to activate automatic emails + Google Sheet logging:
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh_DKtkw5Hi8ngRBL4ZDx6wEkUO3nrKK9sMpAIUKxkxN7LTkRNq1SdMV6PVfnJyvZ2/exec";
 
-const EXAM_DURATION_SECONDS = 18 * 60; // 18 minutes
+const EXAM_DURATION_SECONDS = 20 * 60; // 20 minutes
 const MAX_AUDIO_PLAYS = 2;
 
 const QUESTIONS = [
-  // ---------- PART 1: GRAMMAR & PRECISION (8 x 3 pts = 24 pts) ----------
+  // ---------- PART 1: GRAMMAR & PRECISION (10 Qs = 25 pts: A1 -> C1) ----------
+  {
+    id: "g0a",
+    section: "grammar",
+    sectionLabel: "Part 01 • Grammar & Precision",
+    band: "A1",
+    pts: 2,
+    type: "mcq",
+    prompt: "Hi! My name is Sara, and I ___ twenty-two years old.",
+    options: ["have", "am", "is", "are"],
+    answer: 1,
+  },
+  {
+    id: "g0b",
+    section: "grammar",
+    sectionLabel: "Part 01 • Grammar & Precision",
+    band: "A1 / A2",
+    pts: 2,
+    type: "mcq",
+    prompt: "Every morning, Omar ___ coffee before he starts working.",
+    options: ["drink", "drinking", "drinks", "is drink"],
+    answer: 2,
+  },
   {
     id: "g1",
     section: "grammar",
     sectionLabel: "Part 01 • Grammar & Precision",
     band: "A2",
-    pts: 3,
+    pts: 2,
     type: "mcq",
     prompt: "I'm sorry, I ___ to the gym yesterday because I wasn't feeling well.",
     options: ["didn't went", "didn't go", "wasn't go", "don't went"],
@@ -27,7 +49,7 @@ const QUESTIONS = [
     section: "grammar",
     sectionLabel: "Part 01 • Grammar & Precision",
     band: "A2 / B1",
-    pts: 3,
+    pts: 2,
     type: "mcq",
     prompt: "We have lived in this neighborhood ___ almost five years now.",
     options: ["since", "from", "for", "during"],
@@ -38,7 +60,7 @@ const QUESTIONS = [
     section: "grammar",
     sectionLabel: "Part 01 • Grammar & Precision",
     band: "B1",
-    pts: 3,
+    pts: 2,
     type: "mcq",
     prompt: "Honestly, I completely ___ with your point of view on this topic.",
     options: ["am agree", "agree", "agreeing", "am agreeing"],
@@ -100,16 +122,34 @@ const QUESTIONS = [
     answer: 1,
   },
 
-  // ---------- PART 2: NATIVE LISTENING COMPREHENSION (6 x 4 pts = 24 pts) ----------
+  // ---------- PART 2: NATIVE LISTENING COMPREHENSION (7 Clips = 25 pts: A1 -> C1) ----------
+  {
+    id: "l0",
+    section: "listening",
+    sectionLabel: "Part 02 • Native Listening",
+    band: "A1",
+    pts: 3,
+    type: "listening",
+    audio: "audio/q0_library.mp3",
+    audioLabel: "Clip 01 • US Female Speaker (Slow & Clear)",
+    prompt: "What time does the library open?",
+    options: [
+      "8:00 AM",
+      "9:00 AM",
+      "5:00 PM",
+      "10:00 AM",
+    ],
+    answer: 1,
+  },
   {
     id: "l1",
     section: "listening",
     sectionLabel: "Part 02 • Native Listening",
     band: "A2 / B1",
-    pts: 4,
+    pts: 3,
     type: "listening",
     audio: "audio/q1_reschedule.mp3",
-    audioLabel: "Clip 01 • US Male Speaker",
+    audioLabel: "Clip 02 • US Male Speaker",
     prompt: "When does the caller want the new appointment?",
     options: [
       "Tuesday morning",
@@ -124,10 +164,10 @@ const QUESTIONS = [
     section: "listening",
     sectionLabel: "Part 02 • Native Listening",
     band: "B1",
-    pts: 4,
+    pts: 3,
     type: "listening",
     audio: "audio/q2_habit.mp3",
-    audioLabel: "Clip 02 • US Female Speaker",
+    audioLabel: "Clip 03 • US Female Speaker",
     prompt: "Why did the speaker's English confidence improve?",
     options: [
       "She started studying for three hours every day",
@@ -145,7 +185,7 @@ const QUESTIONS = [
     pts: 4,
     type: "listening",
     audio: "audio/q3_package.mp3",
-    audioLabel: "Clip 03 • UK Female Speaker",
+    audioLabel: "Clip 04 • UK Female Speaker",
     prompt: "What has the company ALREADY done for the customer?",
     options: [
       "Delivered the package this morning",
@@ -163,7 +203,7 @@ const QUESTIONS = [
     pts: 4,
     type: "listening",
     audio: "audio/q4_fluency.mp3",
-    audioLabel: "Clip 04 • US Male Speaker",
+    audioLabel: "Clip 05 • US Male Speaker",
     prompt: "What is the speaker's main advice for sounding fluent?",
     options: [
       "Speak as quickly as possible to impress listeners",
@@ -181,7 +221,7 @@ const QUESTIONS = [
     pts: 4,
     type: "listening",
     audio: "audio/q5_launch.mp3",
-    audioLabel: "Clip 05 • UK Male Speaker",
+    audioLabel: "Clip 06 • UK Male Speaker",
     prompt: "Based on the announcement, when will the new training launch now?",
     options: [
       "Monday",
@@ -199,7 +239,7 @@ const QUESTIONS = [
     pts: 4,
     type: "listening",
     audio: "audio/q6_remote.mp3",
-    audioLabel: "Clip 06 • US Female Speaker",
+    audioLabel: "Clip 07 • US Female Speaker",
     prompt: "What is the speaker's stance on remote work?",
     options: [
       "She is completely against remote work in all cases",
@@ -210,13 +250,40 @@ const QUESTIONS = [
     answer: 2,
   },
 
-  // ---------- PART 3: VOCABULARY & REAL-LIFE SITUATIONS (6 x 4 pts = 24 pts) ----------
+  // ---------- PART 3: VOCABULARY & REAL-LIFE SITUATIONS (8 x 3 pts = 24 pts: A1 -> C1) ----------
+  {
+    id: "v0a",
+    section: "vocab",
+    sectionLabel: "Part 03 • Vocabulary & Situations",
+    band: "A1",
+    pts: 3,
+    type: "mcq",
+    prompt: "Excuse me, ___ is the nearest metro station?",
+    options: ["who", "where", "when", "why"],
+    answer: 1,
+  },
+  {
+    id: "v0b",
+    section: "vocab",
+    sectionLabel: "Part 03 • Vocabulary & Situations",
+    band: "A2",
+    pts: 3,
+    type: "mcq",
+    prompt: "Someone says to you: 'Thank you so much for your help!' What is the most natural polite reply?",
+    options: [
+      "Thanks to you too, sorry.",
+      "Yes, okay.",
+      "You're very welcome! Happy to help.",
+      "No, goodbye now.",
+    ],
+    answer: 2,
+  },
   {
     id: "v1",
     section: "vocab",
     sectionLabel: "Part 03 • Vocabulary & Situations",
     band: "B1",
-    pts: 4,
+    pts: 3,
     type: "mcq",
     prompt: "Could you please give me some ___ on how to speak more clearly?",
     options: ["advices", "an advice", "advice", "advise"],
@@ -227,7 +294,7 @@ const QUESTIONS = [
     section: "vocab",
     sectionLabel: "Part 03 • Vocabulary & Situations",
     band: "B1",
-    pts: 4,
+    pts: 3,
     type: "mcq",
     prompt: "The buyer was upset about the damaged item and wanted to make a formal ___.",
     options: ["compliment", "complaint", "explain", "agreement"],
@@ -238,7 +305,7 @@ const QUESTIONS = [
     section: "vocab",
     sectionLabel: "Part 03 • Vocabulary & Situations",
     band: "B1+",
-    pts: 4,
+    pts: 3,
     type: "mcq",
     prompt: "My internet disconnected right before an important meeting, which was really ___.",
     options: ["frustrated", "frustrating", "frustrate", "frustration"],
@@ -249,7 +316,7 @@ const QUESTIONS = [
     section: "vocab",
     sectionLabel: "Part 03 • Vocabulary & Situations",
     band: "B2",
-    pts: 4,
+    pts: 3,
     type: "mcq",
     prompt: "Which reply sounds MOST polite and professional if you didn't catch what someone said?",
     options: [
@@ -265,7 +332,7 @@ const QUESTIONS = [
     section: "vocab",
     sectionLabel: "Part 03 • Vocabulary & Situations",
     band: "B2",
-    pts: 4,
+    pts: 3,
     type: "mcq",
     prompt: "Even though the deadline was moved up, Omar stayed calm and ___ the most urgent tasks first.",
     options: ["postponed", "ignored", "prioritized", "memorized"],
@@ -276,20 +343,20 @@ const QUESTIONS = [
     section: "vocab",
     sectionLabel: "Part 03 • Vocabulary & Situations",
     band: "C1",
-    pts: 4,
+    pts: 3,
     type: "mcq",
     prompt: "The manager appreciated how Hana handled the disagreement with ___, keeping everyone respected and solution-focused.",
     options: ["diplomacy", "stubbornness", "hesitation", "indifference"],
     answer: 0,
   },
 
-  // ---------- PART 4: LIVE WRITING DIAGNOSTIC (2 x 14 pts = 28 pts) ----------
+  // ---------- PART 4: LIVE WRITING DIAGNOSTIC (2 x 13 pts = 26 pts) ----------
   {
     id: "w1",
     section: "writing",
     sectionLabel: "Part 04 • Live Writing Diagnostic",
-    band: "B1 → C1",
-    pts: 14,
+    band: "A2 → C1",
+    pts: 13,
     type: "writing",
     prompt: "Writing Task 1 of 2: Do you prefer working alone or working in a team? Explain your opinion clearly and give one short example.",
     hint: "Target: 40–90 words • Direct typing only (Copy/Paste locked). Use clear sentences & a connector (because, for example, however, overall).",
@@ -303,8 +370,8 @@ const QUESTIONS = [
     id: "w2",
     section: "writing",
     sectionLabel: "Part 04 • Live Writing Diagnostic",
-    band: "B1 → C1",
-    pts: 14,
+    band: "A2 → C1",
+    pts: 13,
     type: "writing",
     prompt: "Writing Task 2 of 2: Imagine someone messages you frustrated because a delivery they expected today is late. Write a calm, polite reply explaining how you will help.",
     hint: "Target: 35–80 words • Show empathy, apologize clearly, explain your next step, and close politely.",
@@ -862,7 +929,7 @@ function gradeWritingAnswer(rawText, q) {
 
   const rawScore = lengthPts + grammarPts + cohesionPts + vocabPts;
   return {
-    score: Math.min(14, Math.max(1, Math.round(rawScore))),
+    score: Math.min(q.pts || 13, Math.max(1, Math.round((rawScore / 14) * (q.pts || 13)))),
     issues,
     strengths,
   };
@@ -928,10 +995,10 @@ function gradeFullExam() {
 
   // Identify weakest skill
   const pcts = [
-    { name: "Grammar & Precision", pct: Math.round((grammar / 24) * 100), score: grammar, max: 24 },
-    { name: "Native Listening", pct: Math.round((listening / 24) * 100), score: listening, max: 24 },
+    { name: "Grammar & Precision", pct: Math.round((grammar / 25) * 100), score: grammar, max: 25 },
+    { name: "Native Listening", pct: Math.round((listening / 25) * 100), score: listening, max: 25 },
     { name: "Vocabulary & Situations", pct: Math.round((vocab / 24) * 100), score: vocab, max: 24 },
-    { name: "Live Writing", pct: Math.round((writing / 28) * 100), score: writing, max: 28 },
+    { name: "Live Writing", pct: Math.round((writing / 26) * 100), score: writing, max: 26 },
   ];
   const weakest = [...pcts].sort((a, b) => a.pct - b.pct)[0];
 
@@ -977,10 +1044,10 @@ async function dispatchEmailReport(report, student) {
     cefr: report.cefr,
     cefrTitle: report.title,
     totalScore: report.total,
-    grammarScore: `${report.skills[0].score}/24 (${report.skills[0].pct}%)`,
-    listeningScore: `${report.skills[1].score}/24 (${report.skills[1].pct}%)`,
+    grammarScore: `${report.skills[0].score}/25 (${report.skills[0].pct}%)`,
+    listeningScore: `${report.skills[1].score}/25 (${report.skills[1].pct}%)`,
     vocabScore: `${report.skills[2].score}/24 (${report.skills[2].pct}%)`,
-    writingScore: `${report.skills[3].score}/28 (${report.skills[3].pct}%)`,
+    writingScore: `${report.skills[3].score}/26 (${report.skills[3].pct}%)`,
     weakestSkill: report.weakestSkill,
     focusWarnings: report.focusWarnings,
     pasteAttempts: report.pasteAttempts,
