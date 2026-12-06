@@ -24,6 +24,8 @@
 
 html, body {
   min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
   font-family: 'Plus Jakarta Sans', 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
   background:
     radial-gradient(circle at 82% 8%, rgba(212, 175, 55, 0.16) 0%, transparent 38%),
@@ -61,6 +63,7 @@ body.exam-locked input {
 .app-shell {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 820px;
   margin: 0 auto;
   padding: 20px 16px 56px;
