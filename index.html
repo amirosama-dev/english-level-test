@@ -127,6 +127,11 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label" for="input-phone">Your WhatsApp / Phone Number</label>
+          <input id="input-phone" class="form-input" type="tel" placeholder="e.g., 01012345678" required minlength="8" maxlength="20" />
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="input-goal">Your #1 English Goal Right Now</label>
           <select id="input-goal" class="form-input">
             <option value="English Call Center / Customer Service Job">English Call Center / Customer Service Job</option>
@@ -147,25 +152,33 @@
 
     <!-- ==================== SCREEN 4: OFFICIAL RESULT CARD ==================== -->
     <section id="screen-result" class="screen">
-      <div class="card result-trophy">
-        <img src="logo.jpg" alt="Logo" class="logo-ring" style="width: 72px; height: 72px; margin-bottom: 8px;" />
-        <div style="font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: var(--teal); text-transform: uppercase;">
-          AMIR INTERVIEW PODCAST • CEFR DIAGNOSTIC REPORT
+      <!-- Compact All-in-One Screenshot Trophy Card -->
+      <div class="card result-trophy shareable-card">
+        <div class="share-top-row">
+          <div class="share-brand">
+            <img src="logo.jpg" alt="Logo" class="logo-ring" style="width: 46px; height: 46px; margin-bottom: 0;" />
+            <div style="text-align: left;">
+              <div style="font-size: 11px; font-weight: 900; letter-spacing: 1.4px; color: var(--gold-light);">AMIR INTERVIEW PODCAST</div>
+              <div style="font-size: 10.5px; color: var(--teal); font-weight: 700;">OFFICIAL CEFR DIAGNOSTIC • A1–C1</div>
+            </div>
+          </div>
+          <span id="res-date-pill" class="badge-pill" style="font-size: 11px; color: var(--text-soft);"></span>
         </div>
-        <div id="res-student-name" style="font-size: 20px; font-weight: 800; margin-top: 6px;"></div>
+
+        <div id="res-student-name" style="font-size: 21px; font-weight: 900; margin-top: 12px;"></div>
         <div id="res-cefr-badge" class="cefr-badge">B1+</div>
-        <div id="res-cefr-title" style="font-size: 16px; font-weight: 800; color: var(--gold-light); margin-bottom: 4px;"></div>
+        <div id="res-cefr-title" style="font-size: 15.5px; font-weight: 800; color: var(--gold-light); margin-bottom: 2px;"></div>
         <div id="res-total-score" class="score-big">74 / 100</div>
-        <div id="res-integrity-pill" class="badge-pill badge-shield" style="display: inline-block; margin-top: 4px;"></div>
-        <div id="res-email-status" style="font-size: 13px; color: var(--text-soft); margin-top: 12px;"></div>
+        <div id="res-integrity-pill" class="badge-pill badge-shield" style="display: inline-block; margin-top: 2px;"></div>
+
+        <div id="res-skill-bars" class="skill-bars share-skills"></div>
+
+        <div class="share-watermark">
+          🎯 Test your real level free: <b>amirosama-dev.github.io/english-level-test</b>
+        </div>
       </div>
 
-      <div class="card">
-        <div style="font-size: 13px; font-weight: 900; color: var(--gold-light); letter-spacing: 1px; text-transform: uppercase;">
-          📊 4-SKILL PERFORMANCE BREAKDOWN
-        </div>
-        <div id="res-skill-bars" class="skill-bars"></div>
-      </div>
+      <div id="res-email-status" class="card" style="padding: 13px 16px; font-size: 13px; color: var(--text-soft); text-align: center;"></div>
 
       <div class="card card-teal">
         <div style="font-size: 13px; font-weight: 900; color: var(--teal); letter-spacing: 1px; text-transform: uppercase;">

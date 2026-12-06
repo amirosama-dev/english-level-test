@@ -330,7 +330,7 @@ const state = {
   lastBlurTs: 0,
   activeAudioEl: null,
   gradedReport: null,
-  student: { name: "", email: "", goal: "" },
+  student: { name: "", email: "", phone: "", goal: "" },
 };
 
 // ---------- DOM REFERENCES ----------
@@ -972,6 +972,7 @@ async function dispatchEmailReport(report, student) {
   const payload = {
     name: student.name,
     email: student.email,
+    phone: student.phone,
     goal: student.goal,
     cefr: report.cefr,
     cefrTitle: report.title,
@@ -1008,6 +1009,10 @@ function renderResults() {
   const s = state.student;
 
   document.getElementById("res-student-name").textContent = s.name;
+  const dateEl = document.getElementById("res-date-pill");
+  if (dateEl) {
+    dateEl.textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
   document.getElementById("res-cefr-badge").textContent = r.cefr;
   document.getElementById("res-cefr-title").textContent = r.title;
   document.getElementById("res-total-score").textContent = `${r.total} / 100 Points`;
@@ -1082,12 +1087,17 @@ document.getElementById("email-gate-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("input-name").value.trim();
   const email = document.getElementById("input-email").value.trim();
+  const phone = document.getElementById("input-phone").value.trim();
   const goal = document.getElementById("input-goal").value;
   if (!name || !email || !email.includes("@")) {
     showToast("Please enter a valid name and email address.");
     return;
   }
-  state.student = { name, email, goal };
+  if (!phone || phone.replace(/\D/g, "").length < 8) {
+    showToast("Please enter a valid WhatsApp / phone number.");
+    return;
+  }
+  state.student = { name, email, phone, goal };
   renderResults();
 });
 
